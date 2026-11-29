@@ -1,4 +1,6 @@
-﻿uniform vec4 blackColor;
+﻿#version 130
+
+uniform vec4 blackColor;
 uniform vec4 whiteColor;
 
 uniform int debugShading;
