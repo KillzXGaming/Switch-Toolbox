@@ -920,12 +920,6 @@
     <Compile Include="GUI\BFLYT\LayoutSaveDialog.Designer.cs">
       <DependentUpon>LayoutSaveDialog.cs</DependentUpon>
     </Compile>
-    <Compile Include="GUI\BFLYT\LayoutTextDocked.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GUI\BFLYT\LayoutTextDocked.Designer.cs">
-      <DependentUpon>LayoutTextDocked.cs</DependentUpon>
-    </Compile>
     <Compile Include="GUI\BFLYT\LayoutTextureList.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1910,9 +1904,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\BFLYT\LayoutSaveDialog.resx">
       <DependentUpon>LayoutSaveDialog.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="GUI\BFLYT\LayoutTextDocked.resx">
-      <DependentUpon>LayoutTextDocked.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\BFLYT\LayoutTextureList.resx">
       <DependentUpon>LayoutTextureList.cs</DependentUpon>

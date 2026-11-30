@@ -53,7 +53,6 @@
             this.renderInGamePreviewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.displayGridToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.textureListToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.textConverterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewPartsAsNullPanesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.orthographicViewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.displayNullPanesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -279,7 +278,6 @@
             this.renderInGamePreviewToolStripMenuItem,
             this.displayGridToolStripMenuItem,
             this.textureListToolStripMenuItem,
-            this.textConverterToolStripMenuItem,
             this.viewPartsAsNullPanesToolStripMenuItem,
             this.orthographicViewToolStripMenuItem,
             this.displayNullPanesToolStripMenuItem,
@@ -313,13 +311,6 @@
             this.textureListToolStripMenuItem.Size = new System.Drawing.Size(203, 22);
             this.textureListToolStripMenuItem.Text = "Texture List";
             this.textureListToolStripMenuItem.Click += new System.EventHandler(this.textureListToolStripMenuItem_Click);
-            // 
-            // textConverterToolStripMenuItem
-            // 
-            this.textConverterToolStripMenuItem.Name = "textConverterToolStripMenuItem";
-            this.textConverterToolStripMenuItem.Size = new System.Drawing.Size(203, 22);
-            this.textConverterToolStripMenuItem.Text = "Text Converter";
-            this.textConverterToolStripMenuItem.Click += new System.EventHandler(this.textConverterToolStripMenuItem_Click);
             // 
             // viewPartsAsNullPanesToolStripMenuItem
             // 
@@ -568,7 +559,6 @@
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem clearWorkspaceToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem textConverterToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem1;
         private Toolbox.Library.Forms.STComboBox debugShading;

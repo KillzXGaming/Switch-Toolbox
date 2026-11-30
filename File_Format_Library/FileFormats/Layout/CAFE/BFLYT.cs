@@ -16,7 +16,7 @@ using System.ComponentModel;
 
 namespace LayoutBXLYT.Cafe
 {
-    public class BFLYT : IFileFormat, IEditorForm<LayoutEditor>, IConvertableTextFormat
+    public class BFLYT : IFileFormat, IEditorForm<LayoutEditor>
     {
         public FileType FileType { get; set; } = FileType.Layout;
 
@@ -70,37 +70,6 @@ namespace LayoutBXLYT.Cafe
                 editor.Show();
             }
         }
-
-        #region Text Converter Interface
-        public TextFileType TextFileType => TextFileType.Yaml;
-        public bool CanConvertBack => true;
-
-        public string ConvertToString()
-        {
-            var settings = new SerializerSettings();
-            settings.EmitTags = false;
-            settings.EmitAlias = false;
-            settings.EmitCapacityForList = false;
-            settings.EmitShortTypeName = false;
-            settings.ComparerForKeySorting = null;
-            settings.DefaultStyle = SharpYaml.YamlStyle.Any;
-            settings.LimitPrimitiveFlowSequence = 0;
-
-
-         //   return FLYT.ToXml(header);
-
-            var serializer = new Serializer(settings);
-            string yaml = serializer.Serialize(header.RootPane, typeof(Header));
-            return yaml;
-        }
-
-        public void ConvertFromString(string text)
-        {
-            header = FLYT.FromXml(text);
-            header.FileInfo = this;
-        }
-
-        #endregion
 
         public LayoutEditor OpenForm()
         {

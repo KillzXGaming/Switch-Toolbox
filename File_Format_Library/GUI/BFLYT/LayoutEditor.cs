@@ -122,7 +122,6 @@ namespace LayoutBXLYT
         private LayoutAnimList LayoutAnimList;
         private LayoutTextureList LayoutTextureList;
         private LayoutProperties LayoutProperties;
-        private LayoutTextDocked TextConverter;
         private LayoutPartsEditor LayoutPartsEditor;
         private STAnimationPanel AnimationPanel;
         private PaneEditor LayoutPaneEditor;
@@ -239,8 +238,6 @@ namespace LayoutBXLYT
                 LayoutTextureList.Reset();
             if (LayoutProperties != null)
                 LayoutProperties.Reset();
-            if (TextConverter != null)
-                TextConverter.Reset();
             if (LayoutPaneEditor != null)
                 LayoutPaneEditor.Reset();
         }
@@ -257,11 +254,6 @@ namespace LayoutBXLYT
                 LayoutHierarchy.LoadLayout(activeLayout, ObjectSelected);
             if (LayoutTextureList != null)
                 LayoutTextureList.LoadTextures(this, activeLayout, Textures);
-            if (TextConverter != null)
-            {
-                if (ActiveLayout.FileInfo is BFLYT)
-                    TextConverter.LoadLayout((BFLYT)ActiveLayout.FileInfo);
-            }
         }
 
         private void OnObjectChanged(object sender, EventArgs e)
@@ -813,42 +805,6 @@ namespace LayoutBXLYT
                 foreach (string filename in ofd.FileNames)
                     OpenFile(filename);
             }
-        }
-
-        private void textConverterToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (!textConverterToolStripMenuItem.Checked)
-            {
-                if (ActiveLayout.FileInfo is BFLYT)
-                {
-                    if (TextConverter == null)
-                        TextConverter = new LayoutTextDocked();
-                    TextConverter.Text = "Text Converter";
-                    TextConverter.TextCompiled += OnTextCompiled;
-                    TextConverter.LoadLayout((BFLYT)ActiveLayout.FileInfo);
-                    if (ActiveViewport != null)
-                        TextConverter.Show(ActiveViewport.Pane, DockAlignment.Bottom, 0.4);
-                    else
-                        TextConverter.Show(dockPanel1, DockState.DockLeft);
-                }
-
-                textConverterToolStripMenuItem.Checked = true;
-            }
-            else
-            {
-                textConverterToolStripMenuItem.Checked = false;
-                TextConverter?.Hide();
-            }
-        }
-
-        private void OnTextCompiled(object sender, EventArgs e)
-        {
-            var layout = TextConverter.GetLayout();
-            ActiveLayout = layout.header;
-            ReloadEditors(layout.header);
-
-            if (ActiveViewport != null)
-                ActiveViewport.ResetLayout(ActiveLayout);
         }
 
         private void saveToolStripMenuItem_Click(object sender, EventArgs e)
