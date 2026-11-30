@@ -1,4 +1,6 @@
-﻿uniform int flipTexture;
+﻿#version 130
+
+uniform int flipTexture;
 uniform mat4 rotationMatrix;
 uniform int texCoords0GenType;
 uniform int texCoords0Source;
