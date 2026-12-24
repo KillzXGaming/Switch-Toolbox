@@ -1110,12 +1110,26 @@ namespace FirstPlugin
                     }
                 }
             }
+
+            helper.Attributes = atrib;
+
+            // Check for skipped indices. 
+            // Preseve original order but normalize to correct indices
+            var bufferIndices = helper.Attributes
+              .Select(x => x.BufferIndex)
+              .Distinct()
+              .OrderBy(x => x)
+              .Select((index, newIndex) => (index, newIndex))
+              .ToDictionary(x => x.index, x => x.newIndex);
+
+            foreach (var attribute in helper.Attributes)
+                attribute.BufferIndex = (byte)bufferIndices[attribute.BufferIndex];
+
             if (atrib.Count == 0)
             {
                 MessageBox.Show("Attributes are empty?");
                 return;
             }
-            helper.Attributes = atrib;
             fshp.VertexBufferU = helper.ToVertexBuffer();
             fshp.VertexBufferU.VertexSkinCount = fshp.VertexSkinCount;
         }
